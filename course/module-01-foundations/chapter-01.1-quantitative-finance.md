@@ -459,7 +459,16 @@ $$
 ابتدا یک پیاده‌سازی مستقیم از فرمول‌های ریاضی می‌نویسیم.
 
 ```python
-import numpy as npimport pandas as pd# Define possible market outcomesoutcomes = np.array([0.02, 0.00, -0.03])# Define corresponding probabilitiesprobabilities = np.array([0.40, 0.30, 0.30])# Check that probabilities sum to oneassert np.isclose(probabilities.sum(), 1.0)# Calculate expected return manuallyexpected_return = np.sum(    probabilities * outcomes)# Calculate variance manuallyvariance = np.sum(    probabilities * (outcomes - expected_return) ** 2)# Calculate standard deviationvolatility = np.sqrt(variance)# Display resultsprint(f"Expected Return: {expected_return:.4%}")print(f"Variance: {variance:.8f}")print(f"Standard Deviation: {volatility:.4%}")
+import numpy as np
+import pandas as pd
+# Define possible market 
+outcomesoutcomes = np.array([0.02, 0.00, -0.03])# Define corresponding probabilities
+probabilities = np.array([0.40, 0.30, 0.30])# Check that probabilities sum to one assert 
+np.isclose(probabilities.sum(), 1.0)# Calculate expected return manually
+expected_return = np.sum(    probabilities * outcomes)# Calculate variance manually
+variance = np.sum(    probabilities * (outcomes - expected_return) ** 2)# Calculate standard deviation
+volatility = np.sqrt(variance)# Display 
+resultsprint(f"Expected Return: {expected_return:.4%}")print(f"Variance: {variance:.8f}")print(f"Standard Deviation: {volatility:.4%}")
 ```
 
 خروجی مورد انتظار:
