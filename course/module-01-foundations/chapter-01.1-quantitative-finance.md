@@ -413,60 +413,52 @@ Making decisions under uncertainty
 | Neutral | 0.30   | 0%    |
 | Bearish | 0.30   | -3%   |
 می‌خواهیم Expected Return و Variance را محاسبه کنیم.
-
 ## **الف) محاسبه ریاضی Expected Return**
 
 برای یک متغیر تصادفی گسسته:
 
-\\[ E[R]=\sum\_{i=1}^{n}p_i r_i \\]
-
+$$E[R]=\sum_{i=1}^{n}p_i r_i$$
 بنابراین:
 
-\\[ E[R]=0.4(0.02)+0.3(0)+0.3(-0.03) \\]
+$$E[R]=0.4(0.02)+0.3(0)+0.3(-0.03)$$
 
-\\[ E[R]=0.008-0.009 \\]
+$$E[R]=0.008-0.009$$
 
-\\[ \boxed{E[R]=-0.001=-0.1\\%} \\]
+$$
+\boxed{E[R] = -0.001 = -0.1\%}
+$$
 
 یعنی با وجود اینکه احتمال صعود بازار بیشتر از احتمال نزول آن است، بازده مورد انتظار منفی است.
-
-این مثال نشان می‌دهد احتمال موفقیت و Expected Return دو مفهوم متفاوت هستند.
-
+این مثال نشان می‌دهد **احتمال موفقیت و Expected Return** دو مفهوم متفاوت هستند.
 ## **ب) محاسبه Variance**
-
 تعریف واریانس یک متغیر تصادفی:
-
-\\[ Var(R)=E[(R-E[R])^2] \\]
-
+$$Var(R)=E[(R-E[R])^2]$$
 برای متغیر گسسته:
 
-\\[ Var(R)=\sum\_{i=1}^{n}p_i(r_i-\mu)^2 \\]
+$$Var(R)=\sum_{i=1}^{n}p_i(r_i-\mu)^2$$
 
 که در آن:
-
-\\[ \mu=E[R] \\]
-
+$$\mu=E[R]$$
 بنابراین:
-
-\\[ \begin{aligned} Var(R)=& 0.4(0.02+0.001)^2\\\ &+0.3(0+0.001)^2\\\ &+0.3(-0.03+0.001)^2 \end{aligned} \\]
+$$\begin{aligned} Var(R)=& 0.4(0.02+0.001)^2\\\ &+0.3(0+0.001)^2\\\ &+0.3(-0.03+0.001)^2 \end{aligned}$$
 
 نتیجه:
-
-\\[ \boxed{Var(R)=0.000421} \\]
+$$\boxed{Var(R)=0.000421}$$
 
 انحراف معیار:
 
-\\[ \sigma_R=\sqrt{0.000421} \\]
+$$\sigma_R=\sqrt{0.000421}$$
 
-\\[ \boxed{\sigma_R\approx0.02052=2.052\\%} \\]
+$$
+\boxed{\sigma_R \approx 0.02052 = 2.052\%}
+$$
 
 دقت کن که این اعداد صرفاً مشخصات یک مدل فرضی هستند، نه برآوردی از رفتار واقعی EURUSD یا XAUUSD.
-
 ## **ج) پیاده‌سازی با Python**
 
 ابتدا یک پیاده‌سازی مستقیم از فرمول‌های ریاضی می‌نویسیم.
 
-```
+```python
 import numpy as npimport pandas as pd# Define possible market outcomesoutcomes = np.array([0.02, 0.00, -0.03])# Define corresponding probabilitiesprobabilities = np.array([0.40, 0.30, 0.30])# Check that probabilities sum to oneassert np.isclose(probabilities.sum(), 1.0)# Calculate expected return manuallyexpected_return = np.sum(    probabilities * outcomes)# Calculate variance manuallyvariance = np.sum(    probabilities * (outcomes - expected_return) ** 2)# Calculate standard deviationvolatility = np.sqrt(variance)# Display resultsprint(f"Expected Return: {expected_return:.4%}")print(f"Variance: {variance:.8f}")print(f"Standard Deviation: {volatility:.4%}")
 ```
 
