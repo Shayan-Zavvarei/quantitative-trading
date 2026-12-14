@@ -461,8 +461,8 @@ $$
 ```python
 import numpy as np
 import pandas as pd
-# Define possible market 
-outcomesoutcomes = np.array([0.02, 0.00, -0.03])# Define corresponding probabilities
+# Define possible market outcomes
+outcomes = np.array([0.02, 0.00, -0.03])# Define corresponding probabilities
 probabilities = np.array([0.40, 0.30, 0.30])# Check that probabilities sum to one assert 
 np.isclose(probabilities.sum(), 1.0)# Calculate expected return manually
 expected_return = np.sum(    probabilities * outcomes)# Calculate variance manually
@@ -483,22 +483,25 @@ Standard Deviation: 2.0524%
 
 حالا می‌خواهیم همان محاسبات را با روش‌های دیگر انجام دهیم.
 
-```
-# Calculate expected return using a dot productexpected_return_np = np.dot(    probabilities,    outcomes)# Calculate variance using the weighted second momentsecond_moment = np.dot(    probabilities,    outcomes ** 2)variance_np = (    second_moment - expected_return_np ** 2)# Compare both implementationsprint("Manual Expected Return:", expected_return)print("NumPy Expected Return:", expected_return_np)print("Manual Variance:", variance)print("NumPy Variance:", variance_np)assert np.isclose(expected_return, expected_return_np)assert np.isclose(variance, variance_np)
+```python
+# Calculate expected return using a dot product
+expected_return_np = np.dot(    probabilities,    outcomes)
+# Calculate variance using the weighted second moment
+second_moment = np.dot(    probabilities,    outcomes ** 2)
+variance_np = (    second_moment - expected_return_np ** 2)
+# Compare both implementations
+print("Manual Expected Return:", expected_return)print("NumPy Expected Return:", expected_return_np)print("Manual Variance:", variance)print("NumPy Variance:", variance_np)assert np.isclose(expected_return, expected_return_np)assert np.isclose(variance, variance_np)
 ```
 
 در این قسمت از یک خاصیت ریاضی مهم استفاده کردیم:
 
-\\[ Var(X)=E[X^2]-(E[X])^2 \\]
+$$Var(X)=E[X^2]-(E[X])^2$$
 
 این رابطه را بعداً به‌صورت کامل اثبات خواهیم کرد.
-
-نکته: محاسبه واریانس با این فرمول برای داده‌های گسسته و توزیع احتمال مشخص انجام شده است. نباید آن را بدون توجه به نوع مسئله با Sample Variance اشتباه بگیریم.
-
+نکته: محاسبه واریانس با این فرمول برای **داده‌های گسسته و توزیع احتمال مشخص** انجام شده است. نباید آن را بدون توجه به نوع مسئله با Sample Variance اشتباه بگیریم.
 ### **هـ) چرا این مدل برای بازار واقعی کافی نیست؟**
 
 در این مثال، سه حالت مستقل و مشخص تعریف کردیم.
-
 اما در بازار واقعی:
 
 - تعداد حالت‌های ممکن بسیار زیاد است.
@@ -508,35 +511,26 @@ Standard Deviation: 2.0524%
 - هزینه معامله بر نتیجه اثر می‌گذارد.
 
 بنابراین در فصل‌های بعدی باید از مدل‌های آماری و اقتصادسنجی پیشرفته‌تر استفاده کنیم.
-
 این اولین نمونه از تفاوت بین یک مدل آموزشی و یک مدل پژوهشی واقعی است.
-
 # **1.1.10 — تمرین‌های فصل اول**
 
 در این مرحله نمی‌خواهم صرفاً مطالب را بخوانی و به سراغ فصل بعد برویم. باید مطمئن شویم مفاهیم را درک کرده‌ای.
-
 تمرین‌ها در سه سطح طراحی شده‌اند.
-
 ## **سطح اول: Conceptual Understanding**
 
 **تمرین ۱**
-
 به زبان خودت توضیح بده:
 
 - Finance چیست؟
 - Quantitative Finance چه تفاوتی با Finance دارد؟
 - چرا Quantitative Trading زیرمجموعه Quantitative Finance محسوب می‌شود؟
-
 **تمرین ۲**
 
 تفاوت Probability و Statistics را با یک مثال از بازار EURUSD توضیح بده.
-
 **تمرین ۳**
 
 تفاوت Descriptive، Predictive و Prescriptive Modeling را توضیح بده.
-
 آیا یک مدل می‌تواند هر سه نقش را داشته باشد؟
-
 ## **سطح دوم: Mathematical Exercises**
 
 **تمرین ۴**
@@ -560,11 +554,8 @@ Standard Deviation: 2.0524%
 **تمرین ۵**
 
 فرض کن سرمایه اولیه ۲۰٬۰۰۰ دلار باشد و نرخ بازده سالانه ثابت ۶ درصد در نظر گرفته شود.
-
 سرمایه پس از ۱۰ سال چقدر خواهد بود؟
-
 سپس توضیح بده چرا این مدل برای پیش‌بینی واقعی ارزش یک سرمایه‌گذاری در بازار سهام کافی نیست.
-
 ## **سطح سوم: Python Implementation**
 
 یک Notebook با نام زیر ایجاد کن:
@@ -572,7 +563,6 @@ Standard Deviation: 2.0524%
 `01_Introduction_to_Quantitative_Finance.ipynb`
 
 وظایف:
-
 - تعریف یک متغیر تصادفی گسسته.
 - تعریف مقادیر ممکن و احتمال آن‌ها.
 - محاسبه Expected Return بدون استفاده از تابع آماده.
@@ -580,7 +570,6 @@ Standard Deviation: 2.0524%
 - کنترل اینکه مجموع احتمال‌ها برابر یک باشد.
 - مقایسه دو روش محاسبه واریانس.
 - رسم نمودار Probability Distribution.
-
 یک نمودار میله‌ای از چهار حالت تمرین ریاضی نیز ایجاد کن.
 
 # **1.1.11 — منابع مطالعاتی این فصل**
@@ -595,7 +584,6 @@ Standard Deviation: 2.0524%
 | Markowitz (1952) — *Portfolio Selection*                           | تخصیص بهینه سرمایه       |
 
 در این مرحله نیازی نیست کل این منابع را بخوانی. اولویت ما در این جلسه درک مفاهیم اصلی است.
-
 # **1.1.12 — جمع‌بندی علمی فصل**
 
 تا اینجا چند مفهوم بنیادی را معرفی و توسعه دادیم:
@@ -614,25 +602,4 @@ Standard Deviation: 2.0524%
 
 مهم‌ترین نکته این فصل این است:
 
-Quantitative Finance تلاش می‌کند مسائل مالی را با استفاده از مدل‌های ریاضی و محاسباتی مطالعه کند؛ اما اعتبار این مدل‌ها به فرضیات، کیفیت داده‌ها و توانایی آن‌ها در توضیح پدیده‌های واقعی وابسته است.
-
-## **وضعیت پیشرفت دوره**
-
-**Module 01**
-
-در حال آموزش
-
-# **1.1**
-
-**What Is Quantitative Finance?**
-
-محتوای آموزشی ارائه شد؛ تمرین‌ها و ارزیابی هنوز باقی مانده‌اند.
-
-**گام بعدی:**\
-**Chapter 1.2 — What Is Quantitative Trading?**
-
-در فصل بعد به تفاوت Quantitative، Algorithmic و Discretionary Trading، معماری فرآیند پژوهش کمی و تبدیل ایده به سیستم معاملاتی می‌پردازیم.
-
-**پیشنهاد من:** ابتدا متن این فصل را با دقت مطالعه کن و تمرین‌های ریاضی و Python را انجام بده. پاسخ‌ها و کدت را بفرست تا بررسی کنیم. اگر جایی در استخراج ریاضی یا منطق برنامه‌نویسی مشکل داشتی، همان قسمت را باز می‌کنیم و عمیق‌تر توضیح می‌دهیم.
-
-قرار نیست صرفاً فصل‌ها را تمام کنیم؛ قرار است واقعاً آن‌ها را یاد بگیریم.
+بحث Quantitative Finance تلاش می‌کند مسائل مالی را با استفاده از مدل‌های ریاضی و محاسباتی مطالعه کند؛ اما اعتبار این مدل‌ها به فرضیات، کیفیت داده‌ها و توانایی آن‌ها در توضیح پدیده‌های واقعی وابسته است.
