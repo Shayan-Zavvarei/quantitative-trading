@@ -684,8 +684,7 @@ df.head(25)
 
 موقعیت معاملاتی در دوره بعدی اعمال می‌شود:
 $$R_t^{gross}=S_{t-1}r_t $$
-
-```u
+```python
 # Apply the previous signal to the current return
 df["Position"] = df["Signal"].shift(1).fillna(0)
 
@@ -698,10 +697,8 @@ df["Gross_Return"] = (
 ## **6.4. محاسبه Transaction Costs**
 
 فرض کن هزینه تغییر موقعیت برابر با 0.02% از ارزش موقعیت باشد.
-
-\[ C_t=c|S_t-S_{t-1}| \]
-
-```
+$$C_t=c|S_t-S_{t-1}|$$
+```python
 # Define transaction cost per unit of position change
 transaction_cost = 0.0002
 
@@ -726,16 +723,11 @@ df["Net_Return"] = (
 ```
 
 در این مدل ساده، وقتی از صفر به یک می‌رویم، هزینه ورود پرداخت می‌کنیم.
-
 اما اگر از یک به صفر برگردیم، هزینه خروج نیز پرداخت می‌شود.
-
 این مدل را می‌توان در آینده به مدل‌های دقیق‌تر هزینه اجرا، Spread و Slippage گسترش داد.
-
-## **6.5. Performance Evaluation**
-
+### **6.5. Performance Evaluation**
 حالا عملکرد استراتژی را بررسی می‌کنیم.
-
-```
+```python
 # Calculate total compounded returns
 strategy_growth = (
     1 + df["Net_Return"]
@@ -771,26 +763,16 @@ print(f"Maximum Drawdown: {max_drawdown:.2%}")
 ```
 
 چند نکته:
-
 1. Total Return از ترکیب بازده دوره‌ای به دست می‌آید.
-    
 2. Mean Return میانگین بازده خالص هر دوره را نشان می‌دهد.
-    
 3. Volatility میزان پراکندگی بازده‌ها را نشان می‌دهد.
-    
 4. Sharpe Ratio در این مثال Annualized نشده است.
-    
 5. Maximum Drawdown بیشترین افت از یک قله قبلی را اندازه‌گیری می‌کند.
-    
 
 رابطه Sharpe Ratio:
-
-\[ SR=\frac{\bar R-R_f}{s_R} \]
-
+$$SR=\frac{\bar R-R_f}{s_R}$$
 در این کد فرض کرده‌ایم نرخ بدون ریسک در افق هر مشاهده صفر است.
-
 این صرفاً یک ساده‌سازی آموزشی است.
-
 ## **6.6. Visualization**
 
 ```
