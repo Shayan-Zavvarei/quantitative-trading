@@ -838,116 +838,71 @@ plt.show()
 |Transaction Cost|0.05R|0.05R|
 
 Expected Value مدل A:
-
-\[ EV_A=0.7(0.5)-0.3(1)-0.05 \]
-
-\[ EV_A=0.35-0.30-0.05 \]
-
-\[ \boxed{EV_A=0} \]
+$EV_A=0.7(0.5)-0.3(1)-0.05$
+$EV_A=0.35-0.30-0.05$
+$\boxed{EV_A=0}$
 
 Expected Value مدل B:
-
-\[ EV_B=0.55(2)-0.45(1)-0.05 \]
-
-\[ EV_B=1.10-0.45-0.05 \]
-
-\[ \boxed{EV_B=0.60R} \]
+$EV_B=0.55(2)-0.45(1)-0.05$
+$EV_B=1.10-0.45-0.05$
+$\boxed{EV_B=0.60R}$
 
 نتیجه مهم
-
 مدل A با Accuracy برابر 70%، در این مثال پس از هزینه‌ها Expected Value صفر دارد.
-
 مدل B با Accuracy برابر 55%، Expected Value مثبت 0.6R دارد.
-
 بنابراین:
-
 **هدف Quantitative Trading صرفاً پیش‌بینی درست بازار نیست؛ هدف، استخراج بازده خالص مثبت از تصمیمات معاملاتی تحت محدودیت‌های ریسک و اجراست.**
 
 این یکی از مهم‌ترین تفاوت‌های Trading Research با یک مسئله معمولی Machine Learning است.
-
 # **8. Research & Literature**
 
 برای اینکه این فصل صرفاً به آموزش کدنویسی محدود نشود، باید آن را در چارچوب ادبیات علمی قرار دهیم.
-
 ## **8.1. Eugene Fama — Efficient Capital Markets (1970)**
-
 مقاله:
 
 _Efficient Capital Markets: A Review of Theory and Empirical Work_
-
 یکی از آثار بنیادی در حوزه Market Efficiency است.
-
 ایده اصلی این است که قیمت دارایی‌ها اطلاعات موجود را منعکس می‌کنند؛ البته میزان و نوع انعکاس اطلاعات به تعریف سطح کارایی بازار بستگی دارد.
-
 سه شکل شناخته‌شده:
 
 1. Weak-Form Efficiency
-    
 2. Semi-Strong-Form Efficiency
-    
 3. Strong-Form Efficiency
-    
 
 اهمیت آن برای Quantitative Trading:
 
 اگر بازارها در یک سطح مشخص کارا باشند، پیدا کردن الگوهایی که به‌صورت پایدار بازده اضافی تولید کنند دشوارتر خواهد بود.
-
 اما کارایی بازار به معنای غیرممکن بودن هر نوع استراتژی سودآور نیست.
-
 ## **8.2. Andrew Lo — The Adaptive Markets Hypothesis (2004)**
-
 مقاله:
-
 _The Adaptive Markets Hypothesis: Market Efficiency from an Evolutionary Perspective_
-
 Lo پیشنهاد می‌کند که کارایی بازار را می‌توان در چارچوب سازگاری و تکامل عاملان بازار بررسی کرد.
 
 این دیدگاه برای Quantitative Trading اهمیت زیادی دارد؛ زیرا فرض می‌کند روابط آماری بازار ممکن است در طول زمان تغییر کنند.
-
 در نتیجه، یک استراتژی که در یک دوره موفق بوده، الزاماً در دوره دیگری عملکرد مشابهی نخواهد داشت.
-
 ## **8.3. Marcos López de Prado — Advances in Financial Machine Learning (2018)**
 
 این کتاب برای بخش‌های بعدی دوره بسیار مهم خواهد بود.
-
 موضوعات مرتبط با فصل فعلی:
 
 - Financial Machine Learning
-    
 - Backtesting
-    
 - Overfitting
-    
 - Strategy Validation
-    
 - Data Structures
-    
 - Bet Sizing
-    
-
-یکی از نکات کلیدی این رویکرد این است که ارزیابی یک استراتژی معاملاتی نباید صرفاً به عملکرد تاریخی آن محدود شود.
-
-باید احتمال Overfitting و اعتبار آماری نتایج را نیز بررسی کنیم.
-
+یکی از نکات کلیدی این رویکرد این است که ارزیابی یک استراتژی معاملاتی نباید صرفاً به عملکرد تاریخی آن محدود شود. باید احتمال Overfitting و اعتبار آماری نتایج را نیز بررسی کنیم.
 ## **8.4. Ernest P. Chan — Algorithmic Trading**
 
 این کتاب دیدگاه کاربردی‌تری نسبت به طراحی و اجرای استراتژی‌های کمی ارائه می‌دهد.
-
 برای مطالعه موضوعات:
 
 - Mean Reversion
-    
 - Momentum
-    
 - Statistical Arbitrage
-    
 - Strategy Development
-    
 - Backtesting
-    
-
 منبع مفیدی است.
-
 # **9. Exercises & Assessment**
 
 حالا وارد بخش تمرین می‌شویم.
