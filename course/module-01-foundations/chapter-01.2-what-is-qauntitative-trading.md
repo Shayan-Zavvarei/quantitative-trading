@@ -683,10 +683,9 @@ df.head(25)
 ## **6.3. محاسبه Strategy Returns**
 
 موقعیت معاملاتی در دوره بعدی اعمال می‌شود:
+$$R_t^{gross}=S_{t-1}r_t $$
 
-\[ R_t^{gross}=S_{t-1}r_t \]
-
-```
+```u
 # Apply the previous signal to the current return
 df["Position"] = df["Signal"].shift(1).fillna(0)
 
